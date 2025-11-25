@@ -181,7 +181,7 @@ export function CustomerDataTableContent() {
   return (
     <>
       <div>
-        {data.map((properties: Cliente, ind) => {
+        {data.map((properties: Cliente, index) => {
           return (
             <>
               <div className="row-Customer-row row align-items-start">
@@ -194,7 +194,7 @@ export function CustomerDataTableContent() {
                     return (
                       <ColumnCustomer
                         cadena={da.correoElectronico}
-                        key={i + ind + 1}
+                        key={i + index + 1}
                       ></ColumnCustomer>
                     );
                   })}

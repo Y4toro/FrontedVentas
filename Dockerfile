@@ -20,8 +20,7 @@ RUN npm install -g serve
 COPY --from=build /app/dist ./dist
 
 ENV NODE_ENV=production
-ENV PORT=3000
 
 EXPOSE 3000
 
-CMD ["serve", "-s", "dist", "-l", "3000"]
+CMD ["serve", "-s", "dist", "-l", "${PORT:-3000}"]
