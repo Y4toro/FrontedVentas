@@ -3,8 +3,9 @@ import { ClientesTable } from "../organisms/ClientesTable";
 import { PedidosTable } from "../organisms/PedidosTable";
 import { VentasTable } from "../organisms/VentasTable";
 import { PromocionesTable } from "../organisms/PromocioneTable";
+import { ProductosVentasTable } from "../organisms/ProductosVentasTable";
 
-type ViewType = "clientes" | "pedidos" | "ventas" | "promociones";
+type ViewType = "clientes" | "pedidos" | "ventas" | "promociones" | "productos";
 
 export function ReportsPage() {
   const [activeView, setActiveView] = useState<ViewType>("clientes");
@@ -14,6 +15,7 @@ export function ReportsPage() {
     { id: "pedidos", label: "Pedidos", icon: "📦" },
     { id: "ventas", label: "Ventas", icon: "💰" },
     { id: "promociones", label: "Promociones", icon: "🎉" },
+    { id: "productos", label: "Productos Ventas", icon: "🛒" },
   ];
 
   return (
@@ -45,6 +47,7 @@ export function ReportsPage() {
         {activeView === "pedidos" && <PedidosTable />}
         {activeView === "ventas" && <VentasTable />}
         {activeView === "promociones" && <PromocionesTable />}
+        {activeView === "productos" && <ProductosVentasTable />}
       </div>
     </div>
   );

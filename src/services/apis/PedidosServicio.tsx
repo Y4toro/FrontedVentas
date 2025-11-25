@@ -18,7 +18,15 @@ export interface Pedido {
   pedidos: DetalleProductoPedido[];
 }
 
+export interface ProductoVenta {
+  codigo: string;
+  nombre: string;
+  precio: number;
+}
+
 const URL = "https://ventas-production-06b1.up.railway.app/api/Pedidos";
+const URL_PRODUCTOS_VENTAS =
+  "https://almacenlp-production-3050.up.railway.app/api/Productos/Ventas";
 
 export async function getPedidos(): Promise<Pedido[]> {
   try {
@@ -27,6 +35,17 @@ export async function getPedidos(): Promise<Pedido[]> {
     return await response.json();
   } catch (error) {
     console.error("Error fetching pedidos:", error);
+    throw error;
+  }
+}
+
+export async function getProductosVentas(): Promise<ProductoVenta[]> {
+  try {
+    const response = await fetch(URL_PRODUCTOS_VENTAS);
+    if (!response.ok) throw new Error(`Error ${response.status}`);
+    return await response.json();
+  } catch (error) {
+    console.error("Error fetching productos ventas:", error);
     throw error;
   }
 }
