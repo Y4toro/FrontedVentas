@@ -240,7 +240,7 @@ export function ProductDataTableContent() {
   return (
     <>
       <div>
-        {data.map((properties: Producto, ind) => {
+        {data.map((properties: Producto) => {
           return (
             <>
               <div className="row-Customer-row row align-items-start">
