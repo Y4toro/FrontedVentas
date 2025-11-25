@@ -1,41 +1,42 @@
 import { InputFormCustomer } from "../atomics/InputFormCustomer.tsx";
 import { LabelsForms } from "../atomics/Title.tsx";
-import { GetDataComponent, useFetch } from "../../libs/hooks/SubmitDataCustomer.tsx";
+import {
+  GetDataComponent,
+  useFetch,
+} from "../../libs/hooks/SubmitDataCustomer.tsx";
 import { ColumnCustomer } from "../atomics/Column.tsx";
 import type { Cliente, Producto } from "../../types/Cliente.tsx";
-import { SeparationDivide} from "../atomics/Separation.tsx";
+import { SeparationDivide } from "../atomics/Separation.tsx";
 import { ButtonSubmit } from "../atomics/ButtonSubmit.tsx";
 
-
-interface ColFormularioClienteProps 
-{
-  value?:string
-  placeholder?:string
-  onChange?: (value: string) => void
-  inputValue?: string
+interface ColFormularioClienteProps {
+  value?: string;
+  placeholder?: string;
+  onChange?: (value: string) => void;
+  inputValue?: string;
 }
 
-interface ColButtonSubmitProps{
-  onClick?:()=>void
+interface ColButtonSubmitProps {
+  onClick?: () => void;
 }
-export function ColButtonSubmit(props:ColButtonSubmitProps){
-  const {onClick}=props
-  return(
+export function ColButtonSubmit(props: ColButtonSubmitProps) {
+  const { onClick } = props;
+  return (
     <>
-    <div className="col-12">
-      <ButtonSubmit onClick={onClick}></ButtonSubmit>
-    </div>
+      <div className="col-12">
+        <ButtonSubmit onClick={onClick}></ButtonSubmit>
+      </div>
     </>
   );
 }
-export function ColFormularioCliente(props:ColFormularioClienteProps){ 
-  const {value,placeholder}=props
+export function ColFormularioCliente(props: ColFormularioClienteProps) {
+  const { value, placeholder } = props;
   return (
     <>
-        <div className="col-md-4">
-          <LabelsForms titulo={value}></LabelsForms>
-          <InputFormCustomer holderPlace={placeholder}></InputFormCustomer>
-        </div>
+      <div className="col-md-4">
+        <LabelsForms titulo={value}></LabelsForms>
+        <InputFormCustomer holderPlace={placeholder}></InputFormCustomer>
+      </div>
       {/* <form className="row g-3">
           <div className="col-md-4">
             <label htmlFor="validationServer01" className="form-label">
@@ -175,7 +176,7 @@ export function CustomerDataTableHeader() {
     </>
   );
 }
-export function CustomerDataTableContent(){
+export function CustomerDataTableContent() {
   const data = GetDataComponent();
   return (
     <>
@@ -208,9 +209,8 @@ export function CustomerDataTableContent(){
   );
 }
 
-
-export function ColFormularioProduct(props:ColFormularioClienteProps){
-  const {value,placeholder}=props
+export function ColFormularioProduct(props: ColFormularioClienteProps) {
+  const { value, placeholder } = props;
 
   return (
     <>
@@ -222,44 +222,38 @@ export function ColFormularioProduct(props:ColFormularioClienteProps){
   );
 }
 
-
 export function ProductDataTableHeader() {
-  return(
+  return (
     <>
-        <div className="row-Customer-Head row align-items-start">
-          <ColumnCustomer cadena="Codigo"></ColumnCustomer>
-          <ColumnCustomer cadena="Nombre"></ColumnCustomer>
-          <ColumnCustomer cadena="Precio"></ColumnCustomer>
-          <ColumnCustomer cadena="Caducidad"></ColumnCustomer>
-        </div>
+      <div className="row-Customer-Head row align-items-start">
+        <ColumnCustomer cadena="Codigo"></ColumnCustomer>
+        <ColumnCustomer cadena="Nombre"></ColumnCustomer>
+        <ColumnCustomer cadena="Precio"></ColumnCustomer>
+        <ColumnCustomer cadena="Caducidad"></ColumnCustomer>
+      </div>
     </>
   );
-
 }
 
-export function ProductDataTableContent(){
+export function ProductDataTableContent() {
   const data = useFetch("https://localhost:7035/api/Productos");
   return (
     <>
-    <div>
-      {data.map((properties: Producto, ind) => {
+      <div>
+        {data.map((properties: Producto, ind) => {
           return (
-            
             <>
               <div className="row-Customer-row row align-items-start">
                 <ColumnCustomer cadena={properties.codigo} />
                 <ColumnCustomer cadena={properties.nombre} />
                 <ColumnCustomer cadena={properties.precio.toString()} />
                 <ColumnCustomer cadena={properties.fechaVencimiento} />
-  
               </div>
               <SeparationDivide />
             </>
           );
         })}
-    </div>
-    
+      </div>
     </>
   );
 }
-
