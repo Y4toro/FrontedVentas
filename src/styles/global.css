@@ -1,0 +1,25 @@
+.form-Customer{
+    background-color: rgb(24, 113, 228);
+}
+.row-Customer-row{
+    background-color: rgb(249, 127, 127);
+}
+:root{
+    --background: rgba(20, 10, 10, 0.87);
+    --background-secod:blue;
+    --text-primary:white;
+    --text-secondary:grey;
+    --accent: darkred;
+}
+
+.separator-table{
+    border: none;
+    height: 3px;
+    background-color: red;
+    margin: 0.5rem 0;
+}
+.separator-head-content-table{
+    border: none;
+        height: 3px;
+        margin: 20px 0;
+}
